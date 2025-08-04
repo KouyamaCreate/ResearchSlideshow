@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { ApiResponse } from '../types/Publication';
 
-const API_KEY = 'XTcK2pNSaAqvtC77YHYiqnaZ682DO58hsCsA';
-const API_URL = 'https://keitalab.microcms.io/api/v1/publications';
+const API_KEY = process.env.REACT_APP_MICROCMS_API_KEY || '';
+const API_URL = process.env.REACT_APP_MICROCMS_API_URL || '';
 
 export const fetchPublications = async (): Promise<ApiResponse> => {
   try {
