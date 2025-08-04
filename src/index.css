@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased bg-background text-foreground text-body-sm md:text-body font-regular-inter;
+  }
+  
+  h1 {
+    @apply text-h1-sm md:text-h1 font-bold-inter;
+  }
+  
+  h2 {
+    @apply text-h2-sm md:text-h2 font-regular-inter;
+  }
+  
+  h3 {
+    @apply text-h3-sm md:text-h3 font-regular-inter;
+  }
+  
+  h4 {
+    @apply text-h4-sm md:text-h4 font-regular-inter;
+  }
+  
+  p {
+    @apply text-body-sm md:text-body;
+  }
+  
+  small, .caption {
+    @apply text-caption-sm md:text-caption;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-white transition-all hover:bg-primary/90 font-regular-inter;
+  }
+  
+  .card {
+    @apply rounded-lg border border-lightgray bg-white p-6 shadow-sm;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar styles */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.lightgray') transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: theme('colors.lightgray');
+    border-radius: 3px;
+    transition: background-color 0.3s;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.gray');
+  }
+}
