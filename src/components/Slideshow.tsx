@@ -11,7 +11,6 @@ interface SlideshowProps {
 
 const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -36,10 +35,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
   }, [hasUserInteracted]);
 
   useEffect(() => {
-    const currentPublication = publications[currentIndex];
-    const hasVideo = currentPublication?.video?.url;
-
-    if (!isPaused && publications.length > 0 && (videoEnded || !hasVideo)) {
+    if (publications.length > 0) {
       const timer = setTimeout(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % publications.length);
         setVideoEnded(false);
@@ -47,7 +43,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
 
       return () => clearTimeout(timer);
     }
-  }, [currentIndex, isPaused, publications.length, interval, videoEnded]);
+  }, [currentIndex, publications.length, interval]);
 
   const handlePrevious = () => {
     setCurrentIndex((prevIndex) =>
@@ -67,24 +63,6 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
 
   const currentPublication = publications[currentIndex] || null;
 
-  // YouTube iframe APIのための処理
-  useEffect(() => {
-    if (currentPublication?.video?.url) {
-      const videoUrl = currentPublication.video.url;
-      const youtubeMatch = videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/)|youtu\.be\/|youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/);
-
-      if (youtubeMatch) {
-        // YouTube動画の場合、20秒後に次へ
-        const timer = setTimeout(() => {
-          if (!isPaused) {
-            handleNext();
-          }
-        }, interval);
-
-        return () => clearTimeout(timer);
-      }
-    }
-  }, [currentIndex, currentPublication?.video?.url, interval, isPaused, handleNext]);
 
   if (publications.length === 0) {
     return null;
@@ -199,9 +177,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
 
             {/* Content Section - Right Side */}
             <div className="flex items-center justify-center order-1 lg:order-2 px-16 sm:px-20 md:px-24" style={{ paddingLeft: 'max(1rem, min(2vw, 2rem))', paddingRight: 'max(4rem, min(8vw, 8rem))' }}>
-              <div className="w-full"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}>
+              <div className="w-full">
                 <motion.h1
                   className="text-h2-sm md:text-h2 font-bold-inter text-foreground mb-4 md:mb-6"
                   initial={{ y: 20, opacity: 0 }}
@@ -231,8 +207,8 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
                   {currentPublication.journal && (
                     <span className="text-primary font-regular-inter italic">{currentPublication.journal}</span>
                   )}
-                  {currentPublication.year && (
-                    <span className="text-primary font-bold-inter">{currentPublication.year}</span>
+                  {currentPublication.day && (
+                    <span className="text-primary font-bold-inter">{currentPublication.day.split('-')[0]}</span>
                   )}
                 </motion.div>
 
@@ -333,13 +309,13 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
         <motion.div
           className="h-full bg-primary"
           initial={{ width: "0%" }}
-          animate={{ width: isPaused ? "0%" : "100%" }}
+          animate={{ width: "100%" }}
           transition={{
-            duration: isPaused ? 0 : interval / 1000,
+            duration: interval / 1000,
             ease: "linear",
             repeat: 0
           }}
-          key={`${currentIndex}-${isPaused}`}
+          key={currentIndex}
         />
       </div>
     </div>

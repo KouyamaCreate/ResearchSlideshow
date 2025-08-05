@@ -21,7 +21,7 @@ export interface Publication {
   title: string;
   authors?: Author[];
   journal?: string;
-  year?: number;
+  day?: string;
   abstract?: string;
   url?: string;
   tags?: string[];
