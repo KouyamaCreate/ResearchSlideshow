@@ -7,21 +7,20 @@ module.exports = {
     extend: {
       colors: {
         background: '#f8f8f8',
-        foreground: '#181818',
-        primary: '#33b3dd',
-        secondary: '#8fe4f4',
+        foreground: '#222222',
+        primary: '#dc32b2',
         darkgray: '#303030',
         gray: '#808080',
         lightgray: '#e0e0e0',
       },
       fontFamily: {
-        'sans': ['"Inter Tight"', 'ryo-gothic-plusn', '"Noto Sans JP"', '-apple-system', 'BlinkMacSystemFont', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        'sans': ['"EB Garamond"', '"Shippori Mincho"', '"Yu Mincho"', '"Hiragino Mincho ProN"', 'serif'],
       },
       fontWeight: {
-        'regular-ryo': '400',
-        'bold-ryo': '700',
-        'regular-inter': '500',
-        'bold-inter': '600',
+        'medium-shippori': '500',
+        'extrabold-shippori': '800',
+        'semibold-eb-garamond': '600',
+        'bold-eb-garamond': '700',
       },
       fontSize: {
         // H1: PC=40px, SP=28px

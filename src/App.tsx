@@ -47,10 +47,10 @@ const App: React.FC = () => {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen text-center p-8 bg-background">
-        <h2 className="text-h2-sm md:text-h2 font-bold-inter text-red-500 mb-4">Connection Error</h2>
+        <h2 className="text-h2-sm md:text-h2 font-bold-eb-garamond text-red-500 mb-4">Connection Error</h2>
         <p className="text-body-sm md:text-body text-gray mb-4">{error}</p>
         <div className="max-w-md text-left bg-lightgray p-6 rounded-lg mb-8">
-          <h3 className="font-bold-inter mb-2">Troubleshooting steps:</h3>
+          <h3 className="font-bold-eb-garamond mb-2">Troubleshooting steps:</h3>
           <ol className="list-decimal list-inside space-y-2 text-body-sm">
             <li>Disable ad blockers (uBlock, AdBlock, etc.)</li>
             <li>Try opening in incognito/private mode</li>

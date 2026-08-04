@@ -95,7 +95,12 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
   };
 
   return (
-    <div className="fixed inset-0 w-full h-full overflow-hidden bg-background">
+    <div className="fixed inset-0 w-full h-full overflow-hidden bg-white">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40 pointer-events-none"
+        style={{ backgroundImage: "url('/images/background.png')" }}
+        aria-hidden="true"
+      />
 
       <AnimatePresence initial={false} custom={1} mode="wait">
         <motion.div
@@ -179,7 +184,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
             <div className="flex items-center justify-center order-1 lg:order-2 px-16 sm:px-20 md:px-24" style={{ paddingLeft: 'max(1rem, min(2vw, 2rem))', paddingRight: 'max(4rem, min(8vw, 8rem))' }}>
               <div className="w-full">
                 <motion.h1
-                  className="text-h2-sm md:text-h2 font-bold-inter text-foreground mb-4 md:mb-6"
+                  className="text-h2-sm md:text-h2 font-bold-eb-garamond text-foreground mb-4 md:mb-6"
                   initial={{ y: 20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.2, duration: 0.6 }}
@@ -189,7 +194,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
 
                 {currentPublication.authors && currentPublication.authors.length > 0 && (
                   <motion.p
-                    className="text-h4-sm md:text-h4 text-darkgray mb-4 md:mb-6 font-regular-ryo"
+                    className="text-h4-sm md:text-h4 text-darkgray mb-4 md:mb-6 font-medium-shippori"
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.3, duration: 0.6 }}
@@ -205,10 +210,10 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
                   transition={{ delay: 0.4, duration: 0.6 }}
                 >
                   {currentPublication.journal && (
-                    <span className="text-primary font-regular-inter italic">{currentPublication.journal}</span>
+                    <span className="text-primary font-semibold-eb-garamond italic">{currentPublication.journal}</span>
                   )}
                   {currentPublication.day && (
-                    <span className="text-primary font-bold-inter">{currentPublication.day.split('-')[0]}</span>
+                    <span className="text-primary font-bold-eb-garamond">{currentPublication.day.split('-')[0]}</span>
                   )}
                 </motion.div>
 
@@ -235,7 +240,7 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
                     {currentPublication.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 bg-lightgray text-foreground rounded-md text-caption-sm md:text-caption font-regular-inter transition-all duration-300 hover:bg-primary hover:text-white hover:shadow hover:-translate-y-0.5"
+                        className="px-3 py-1 bg-lightgray text-foreground rounded-md text-caption-sm md:text-caption font-semibold-eb-garamond transition-all duration-300 hover:bg-primary hover:text-white hover:shadow hover:-translate-y-0.5"
                       >
                         {tag}
                       </span>
