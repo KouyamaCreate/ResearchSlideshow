@@ -11,7 +11,6 @@ interface SlideshowProps {
 
 const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [videoEnded, setVideoEnded] = useState(false);
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
@@ -38,7 +37,6 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
     if (publications.length > 0) {
       const timer = setTimeout(() => {
         setCurrentIndex((prevIndex) => (prevIndex + 1) % publications.length);
-        setVideoEnded(false);
       }, interval);
 
       return () => clearTimeout(timer);
@@ -49,16 +47,10 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
     setCurrentIndex((prevIndex) =>
       prevIndex === 0 ? publications.length - 1 : prevIndex - 1
     );
-    setVideoEnded(false);
   };
 
   const handleNext = () => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % publications.length);
-    setVideoEnded(false);
-  };
-
-  const handleVideoEnded = () => {
-    setVideoEnded(true);
   };
 
   const currentPublication = publications[currentIndex] || null;
@@ -156,7 +148,6 @@ const Slideshow: React.FC<SlideshowProps> = ({ publications, interval = 20000 })
                                 autoPlay
                                 muted
                                 playsInline
-                                onEnded={handleVideoEnded}
                                 key={currentPublication.id}
                               />
                             );
