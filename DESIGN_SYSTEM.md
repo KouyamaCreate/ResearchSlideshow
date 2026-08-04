@@ -11,9 +11,8 @@
 ```javascript
 colors: {
   'background': '#f8f8f8',    // 明るいグレーの背景色
-  'foreground': '#181818',    // ほぼ黒のテキスト色
-  'primary': '#33b3dd',       // 明るい青（メインアクセント）
-  'secondary': '#8fe4f4',     // 薄い水色（サブアクセント）
+  'foreground': '#222222',    // ほぼ黒のテキスト色
+  'primary': '#dc32b2',       // ピンク（メインアクセント）
   'darkgray': '#303030',      // 濃いグレー
   'gray': '#808080',          // 中間のグレー
   'lightgray': '#e0e0e0',     // 薄いグレー

@@ -21,7 +21,7 @@ const Loader: React.FC = () => {
         </div>
       </motion.div>
       <motion.p
-        className="mt-8 text-darkgray text-h4-sm md:text-h4 font-regular-inter"
+        className="mt-8 text-darkgray text-h4-sm md:text-h4 font-semibold-eb-garamond"
         animate={{ opacity: [0.5, 1, 0.5] }}
         transition={{ duration: 1.5, repeat: Infinity }}
       >

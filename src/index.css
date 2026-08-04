@@ -4,23 +4,23 @@
 
 @layer base {
   body {
-    @apply antialiased bg-background text-foreground text-body-sm md:text-body font-regular-inter;
+    @apply antialiased bg-background text-foreground text-body-sm md:text-body font-semibold-eb-garamond;
   }
   
   h1 {
-    @apply text-h1-sm md:text-h1 font-bold-inter;
+    @apply text-h1-sm md:text-h1 font-bold-eb-garamond;
   }
   
   h2 {
-    @apply text-h2-sm md:text-h2 font-regular-inter;
+    @apply text-h2-sm md:text-h2 font-semibold-eb-garamond;
   }
   
   h3 {
-    @apply text-h3-sm md:text-h3 font-regular-inter;
+    @apply text-h3-sm md:text-h3 font-semibold-eb-garamond;
   }
   
   h4 {
-    @apply text-h4-sm md:text-h4 font-regular-inter;
+    @apply text-h4-sm md:text-h4 font-semibold-eb-garamond;
   }
   
   p {
@@ -34,7 +34,7 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-white transition-all hover:bg-primary/90 font-regular-inter;
+    @apply inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-white transition-all hover:bg-primary/90 font-semibold-eb-garamond;
   }
   
   .card {

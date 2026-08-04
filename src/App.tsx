@@ -1,28 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { fetchPublications } from './api/publications';
 import { Publication } from './types/Publication';
 import Slideshow from './components/Slideshow';
 import Loader from './components/Loader';
+
+const shuffleArray = <T,>(array: T[]): T[] => {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
 
 const App: React.FC = () => {
   const [publications, setPublications] = useState<Publication[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    loadPublications();
-  }, []);
-
-  const shuffleArray = <T,>(array: T[]): T[] => {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-  };
-
-  const loadPublications = async () => {
+  const loadPublications = useCallback(async () => {
     try {
       setLoading(true);
       const data = await fetchPublications();
@@ -38,7 +34,11 @@ const App: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    loadPublications();
+  }, [loadPublications]);
 
   if (loading) {
     return <Loader />;
@@ -47,10 +47,10 @@ const App: React.FC = () => {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen text-center p-8 bg-background">
-        <h2 className="text-h2-sm md:text-h2 font-bold-inter text-red-500 mb-4">Connection Error</h2>
+        <h2 className="text-h2-sm md:text-h2 font-bold-eb-garamond text-red-500 mb-4">Connection Error</h2>
         <p className="text-body-sm md:text-body text-gray mb-4">{error}</p>
         <div className="max-w-md text-left bg-lightgray p-6 rounded-lg mb-8">
-          <h3 className="font-bold-inter mb-2">Troubleshooting steps:</h3>
+          <h3 className="font-bold-eb-garamond mb-2">Troubleshooting steps:</h3>
           <ol className="list-decimal list-inside space-y-2 text-body-sm">
             <li>Disable ad blockers (uBlock, AdBlock, etc.)</li>
             <li>Try opening in incognito/private mode</li>
